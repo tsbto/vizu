@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vizu - Dados que viram valor</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0; 
+    padding: 16px;
+    background: #121212;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    text-align: left;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  #particles-js {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    opacity: 0.3; /* Reduce opacity on mobile for better readability */
+  }
+  
+  .container {
+    max-width: 100%;
+    margin-left: 0;
+    position: relative;
+    z-index: 1;
+    padding: 20px 0;
+  }
+  
+  h1 {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 3rem; /* Smaller for mobile */
+    margin-bottom: 1rem;
+    letter-spacing: 2px; /* Reduced letter spacing */
+    line-height: 1.1;
+  }
+  
+  hr {
+    border: none;
+    height: 1px;
+    background: #6b6b6b;
+    margin: 1.5rem 0;
+  }
+  
+  h2 {
+    font-weight: normal;
+    font-size: 1rem; /* Slightly larger for mobile readability */
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    color: #bbb;
+    line-height: 1.4;
+  }
+  
+  p {
+    font-size: 1rem; /* Larger for mobile readability */
+    margin-bottom: 3rem; /* Reduced margin */
+    line-height: 1.6;
+    color: #bbb;
+  }
+  
+  button {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 16px 32px; /* Larger touch target */
+    font-size: 1rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    font-family: 'Arial', sans-serif;
+    width: 100%; /* Full width on mobile */
+    max-width: 280px;
+    min-height: 48px; /* Minimum touch target size */
+    touch-action: manipulation; /* Optimize for touch */
+  }
+  
+  button:hover, button:active {
+    background: #a7db0b;
+    transform: translateY(-1px);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  footer {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin-top: auto;
+    padding: 20px 0 10px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Tablet styles */
+  @media (min-width: 768px) {
+    body {
+      padding: 32px;
+    }
+    
+    .container {
+      margin-left: 20px;
+      max-width: 480px;
+    }
+    
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 3px;
+    }
+    
+    h2 {
+      font-size: 0.95rem;
+      margin-top: 2.5rem;
+    }
+    
+    p {
+      margin-bottom: 4rem;
+    }
+    
+    button {
+      width: auto;
+      padding: 14px 28px;
+    }
+    
+    footer {
+      padding-left: 20px;
+    }
+  }
+
+  /* Desktop styles */
+  @media (min-width: 1024px) {
+    body {
+      padding: 40px;
+    }
+    
+    .container {
+      margin-left: 40px;
+    }
+    
+    h1 {
+      font-size: 4.5rem;
+      letter-spacing: 4px;
+    }
+    
+    h2 {
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+      margin-bottom: 6rem;
+    }
+    
+    button {
+      padding: 1rem 2.5rem;
+      font-size: 0.9rem;
+    }
+    
+    #particles-js {
+      opacity: 1; /* Full opacity on desktop */
+    }
+    
+    footer {
+      padding-left: 40px;
+    }
+  }
+
+  /* Large desktop */
+  @media (min-width: 1440px) {
+    .container {
+      max-width: 600px;
+    }
+  }
+
+  /* Landscape mobile optimization */
+  @media (max-height: 500px) and (orientation: landscape) {
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    h2 {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      margin-bottom: 2rem;
+    }
+    
+    .container {
+      padding: 10px 0;
+    }
+  }
+
+  /* High DPI displays */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+    
+    #particles-js {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <div class="container">
+    <h1>Vizu</h1>
+    <hr />
+    <h2>Libere o potencial das suas operações de produto, design e desenvolvimento.</h2>
+    <p>Transformamos dados em estratégias e estratégias em iniciativas de produto e valor.</p>
+    <button onclick="window.location.href='mailto:contato@vizu.com'">Fale com a gente</button>
+  </div>
+
+  <footer>Do Brasil pro mundo, 2025</footer>
+
+  <!-- particles.js lib -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS('particles-js', {
+  "particles": {
+    "number": { 
+      "value": window.innerWidth < 768 ? 40 : 80, // Fewer particles on mobile
+      "density": { "enable": true, "value_area": 800 } 
+    },
+    "color": { "value": ["#10b981", "#3b82f6", "#8b5cf6"] },
+    "shape": { "type": "circle" },
+    "opacity": { 
+      "value": window.innerWidth < 768 ? 0.2 : 0.3, // Lower opacity on mobile
+      "random": false, 
+      "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } 
+    },
+    "size": { 
+      "value": window.innerWidth < 768 ? 1.5 : 2, // Smaller particles on mobile
+      "random": true, 
+      "anim": { "enable": true, "speed": 3, "size_min": 1, "sync": false } 
+    },
+    "line_linked": { 
+      "enable": true, 
+      "distance": window.innerWidth < 768 ? 100 : 150, // Shorter lines on mobile
+      "color": "#ffffff", 
+      "opacity": 0.2, 
+      "width": 1 
+    },
+    "move": { 
+      "enable": true, 
+      "speed": window.innerWidth < 768 ? 1 : 2 // Slower movement on mobile
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": { "enable": !('ontouchstart' in window), "mode": "repulse" }, // Disable hover on touch devices
+      "onclick": { "enable": true, "mode": "push" }
+    },
+    "modes": {
+      "repulse": { "distance": 100 },
+      "push": { "particles_nb": 4 }
+    }
+  },
+  "retina_detect": true
+});
+  </script>
+</body>
+</html>
